@@ -1,0 +1,27 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', 'data/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# Every program prints lines RESULT ... and ends with exit code 1 if anything fails. Memory below 500 MB (limit set below).
+jobs:
+  programs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults: { run: { shell: 'bash -eo pipefail {0}' } }
+    env: { OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 -m pip install numpy
+      - run: python3 programs/exact.py
+      - run: python3 programs/compare.py
+      - run: python3 programs/compare.py ${{ github.run_id }}
+      - run: python3 programs/proofs.py
+      - run: python3 programs/proofs.py ${{ github.run_id }}
+      - run: python3 programs/points.py
+      - name: peak memory of the largest program
+        run: /usr/bin/time -v python3 programs/points.py 2>&1 | awk '/Maximum resident/{print; if ($NF > 500000) exit 1}'

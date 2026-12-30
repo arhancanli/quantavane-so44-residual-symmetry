@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this paper or the programs, please cite them as below. The de Sitter points of SO(4,4) and their masses are due to C. M. Hull and N. P. Warner, and for every dyonic parameter to G. Dall'Agata and G. Inverso, arXiv:1211.3414, and H. Kodama and M. Nozawa, arXiv:1210.4238."
+title: "Critical points of SO(4,4) supergravity with a large residual symmetry"
+authors:
+  - family-names: Canli
+    given-names: Arhan
+    affiliation: Quantavane
+    email: arhan@quantavane.com
+date-released: 2026-12-30
+version: "1.0"
+license: CC-BY-4.0
+repository-code: "https://github.com/arhancanli/quantavane-so44-residual-symmetry"
+references:
+  - type: article
+    title: "de Sitter vacua in N=8 supergravity and slow-roll conditions"
+    authors:
+      - family-names: "Dall'Agata"
+        given-names: Gianguido
+      - family-names: Inverso
+        given-names: Gianluca
+    year: 2012
+    url: "https://arxiv.org/abs/1211.3414"
+  - type: article
+    title: "Classification and stability of vacua in maximal gauged supergravity"
+    authors:
+      - family-names: Kodama
+        given-names: Hideo
+      - family-names: Nozawa
+        given-names: Masato
+    year: 2012
+    url: "https://arxiv.org/abs/1210.4238"
